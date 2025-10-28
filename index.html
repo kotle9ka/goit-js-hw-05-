@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Гра: Натисни правильну клавішу</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@pnotify/core/dist/PNotify.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@pnotify/core/dist/BrightTheme.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #222;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      h1 {
+        color: orange;
+      }
+
+      #key {
+        font-size: 4rem;
+        margin: 20px;
+        color: yellow;
+        text-shadow: 0 0 10px orange;
+      }
+
+      button {
+        background: orange;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        font-size: 1.2rem;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: darkorange;
+      }
+
+      a {
+        margin-top: 30px;
+        color: white;
+        text-decoration: none;
+        background: #444;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+
+      a:hover {
+        background: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Гра: Натисни правильну клавішу</h1>
+    <div id="message">Натисни клавішу:</div>
+    <div id="key"></div>
+    <button id="newGameBtn">Нова гра</button>
+    <a href="./part2.html">Перейти до графіка</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/@pnotify/core/dist/PNotify.js"></script>
+    <script>
+      const keys = ["w", "a", "s", "d", "q", "h", "i", "c", "z", "m"];
+      let currentKeyIndex = 0;
+
+      const keyElement = document.getElementById("key");
+      const messageElement = document.getElementById("message");
+      const newGameBtn = document.getElementById("newGameBtn");
+
+      function setNewKey() {
+        currentKeyIndex = Math.floor(Math.random() * keys.length);
+        keyElement.textContent = keys[currentKeyIndex];
+      }
+
+      setNewKey();
+
+      document.addEventListener("keydown", (event) => {
+        const pressedKey = event.key.toLowerCase();
+
+        if (pressedKey === keys[currentKeyIndex]) {
+          PNotify.success({
+            text: `✅ Правильно! Ви натиснули "${pressedKey}"!`,
+            delay: 1000,
+          });
+          setNewKey();
+        } else {
+          PNotify.error({
+            text: `❌ Неправильно! Треба натиснути "${keys[currentKeyIndex]}".`,
+            delay: 1500,
+          });
+        }
+      });
+
+      newGameBtn.addEventListener("click", () => {
+        setNewKey();
+        PNotify.info({
+          text: "🔄 Нова гра розпочата! Натисни правильну клавішу.",
+          delay: 1500,
+        });
+      });
+    </script>
+  </body>
+</html>

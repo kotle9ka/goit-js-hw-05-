@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Графік продажів</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #111;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      h1 {
+        color: #2196f3;
+      }
+
+      canvas {
+        max-width: 90%;
+        background: #222;
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      a {
+        margin-top: 30px;
+        color: white;
+        text-decoration: none;
+        background: #444;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+
+      a:hover {
+        background: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Графік продажів за місяць</h1>
+    <canvas id="salesChart"></canvas>
+    <a href="page1.html">⬅ Повернутись до гри</a>
+
+    <script>
+      const ctx = document.getElementById("salesChart");
+
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: Array.from({ length: 30 }, (_, i) => i + 1),
+          datasets: [
+            {
+              label: "Продажі за останній місяць",
+              data: [
+                150, 220, 180, 200, 250, 300, 280, 350, 400, 380, 420, 450, 500,
+                550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050, 1100,
+                1150, 1200, 1250, 1300, 1350,
+              ],
+              backgroundColor: "#2196f3",
+              borderColor: "#2196f3",
+              borderWidth: 2,
+              fill: false,
+              tension: 0.2,
+            },
+          ],
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true,
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
